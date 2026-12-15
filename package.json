@@ -1,0 +1,10 @@
+{
+  "name": "cutlark",
+  "version": "0.1.0",
+  "description": "Cutlark - free mobile video editor (Stage 1: upload, preview, trim, export)",
+  "private": true,
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=14" },
+  "license": "MIT"
+}

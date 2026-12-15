@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#231a35">
+<title>Cutlark - free video editor</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <header class="top row sb">
+    <div class="brand row">
+      <svg class="logo" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="2" y="2" width="60" height="60" rx="16" ry="16" fill="#ffc933"/>
+        <path d="M24 17 L47 32 L24 47 Z" fill="#231a35"/>
+        <path d="M11 41 L21 34" stroke="#231a35" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <circle cx="13" cy="21" r="3.5" fill="#231a35"/>
+      </svg>
+      <span class="name">Cutlark</span>
+    </div>
+    <button id="newBtn" class="link hide" type="button">New video</button>
+  </header>
+
+  <div id="oldBrowser" class="notice hide"></div>
+
+  <!-- 1. Welcome / empty state -->
+  <section id="welcome" class="panel center">
+    <h1>Trim and export videos</h1>
+    <p class="muted">Free. No sign-up, no ads, no watermark.</p>
+    <div class="pick">
+      <label class="btn big primary" for="file">Choose a video</label>
+      <input id="file" type="file" accept="video/*">
+    </div>
+    <p id="limits" class="small muted"></p>
+  </section>
+
+  <!-- 2. Uploading / preparing -->
+  <section id="busy" class="panel center hide">
+    <h2 id="busyTitle">Uploading</h2>
+    <div class="meter"><div id="busyFill" class="fill"></div></div>
+    <p id="busyNote" class="small muted"></p>
+  </section>
+
+  <!-- 3. Editor -->
+  <section id="editor" class="hide">
+    <div class="stage">
+      <video id="vid" playsinline webkit-playsinline preload="auto"></video>
+    </div>
+
+    <div class="clock row sb">
+      <span id="tNow">0:00.0</span>
+      <span id="tLen" class="muted">Length 0:00.0</span>
+    </div>
+
+    <div class="transport row">
+      <button id="btnStart" class="btn" type="button">Go to start</button>
+      <button id="btnPlay" class="btn primary grow" type="button">Play</button>
+    </div>
+
+    <div id="trim">
+      <div id="track">
+        <div id="range"></div>
+        <div id="ph"></div>
+        <div id="hs" class="handle"></div>
+        <div id="he" class="handle"></div>
+      </div>
+    </div>
+    <div class="row sb trimlabels small muted">
+      <span>Start <b id="tS">0:00.0</b></span>
+      <span>End <b id="tE">0:00.0</b></span>
+    </div>
+    <div class="transport row">
+      <button id="btnSetS" class="btn grow" type="button">Start here</button>
+      <button id="btnSetE" class="btn grow" type="button">End here</button>
+    </div>
+    <p class="small muted hint">Drag the yellow handles, or pause on a frame and tap Start here or End here.</p>
+
+    <div class="export">
+      <h2>Export</h2>
+      <div class="row chips" id="chips">
+        <button class="chip grow" type="button" data-res="480">480p</button>
+        <button class="chip grow on" type="button" data-res="720">720p</button>
+        <button class="chip grow" type="button" data-res="1080">1080p</button>
+      </div>
+      <button id="btnExport" class="btn big primary" type="button">Export video</button>
+
+      <div id="expBox" class="hide">
+        <p id="expText" class="small"></p>
+        <div class="meter"><div id="expFill" class="fill"></div></div>
+      </div>
+
+      <div id="result" class="hide">
+        <p class="ok">Your video is ready.</p>
+        <a id="dlLink" class="btn big primary" href="#">Download MP4</a>
+        <a id="watchLink" class="btn" href="#" target="_blank">Watch it</a>
+        <p id="dlHelp" class="small"></p>
+        <input id="linkBox" class="linkbox" type="text" readonly>
+        <p class="small muted">Exports are deleted from the server after <span id="ttl">60</span> minutes.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+<div id="toast" class="hide"></div>
+<script src="app.js"></script>
+</body>
+</html>
